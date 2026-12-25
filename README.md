@@ -21,9 +21,7 @@
 </div>
 
 <p align="center">
-  <a href="https://github.com/epacrypt25/printing_order/blob/main/frontend/public/video.mp4">
-    ▶️ <strong>Tonton Video Demo Order Print</strong>
-  </a>
+  <img src="frontend/public/order-print-demo-60-detik-hd.gif" alt="Demo Order Print" width="90%"/>
 </p>
 
 ---
