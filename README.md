@@ -20,6 +20,12 @@
 
 </div>
 
+<p align="center">
+  <video src="frontend/public/video.mp4" controls width="90%">
+    Browser kamu tidak mendukung pemutar video.
+  </video>
+</p>
+
 ---
 
 ## Tentang Order Print

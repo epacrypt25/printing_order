@@ -1,10 +1,16 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import { useProducts } from "@/contexts/product-context";
 import { useOrders } from "@/contexts/order-context";
 import { ProductCatalog } from "@/components/printing/product-catalog";
+
+type OrderNotification = {
+  type: "success" | "error";
+  message: string;
+};
 
 export default function OrderPage() {
   const { products } = useProducts();
@@ -19,7 +25,7 @@ export default function OrderPage() {
   const [fileName, setFileName] = useState("");
   const [designFile, setDesignFile] = useState<File | null>(null);
   const [pageCount, setPageCount] = useState<number | null>(null);
-  const [successMessage, setSuccessMessage] = useState("");
+  const [notification, setNotification] = useState<OrderNotification | null>(null);
   const selectedProduct = products.find((item) => item.id === productID) ?? products[0];
   const product = selectedProduct?.name_product ?? "Belum ada produk";
   const isDocument = /Skripsi|Makalah|Dokumen/i.test(product);
@@ -44,8 +50,15 @@ export default function OrderPage() {
 
   const submitOrder = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setSuccessMessage("");
-    if (!selectedProduct || !designFile) return;
+    setNotification(null);
+    if (!selectedProduct) {
+      setNotification({ type: "error", message: "Silakan pilih produk terlebih dahulu." });
+      return;
+    }
+    if (!designFile) {
+      setNotification({ type: "error", message: "Silakan unggah file desain terlebih dahulu." });
+      return;
+    }
 
     const form = event.currentTarget;
     const data = new FormData(form);
@@ -63,10 +76,18 @@ export default function OrderPage() {
     data.set("design_file", designFile);
     const order = await createOrder(data);
     if (order) {
-      setSuccessMessage(`Pesanan ${order.order_code} berhasil dibuat.`);
+      setNotification({
+        type: "success",
+        message: `Pesanan ${order.order_code} berhasil dibuat dan pembayaran telah diproses.`,
+      });
       form.reset();
       setFileName("");
       setDesignFile(null);
+    } else {
+      setNotification({
+        type: "error",
+        message: orderError ?? "Pesanan gagal dibuat. Silakan periksa kembali data dan saldo kamu.",
+      });
     }
   };
 
@@ -148,10 +169,50 @@ export default function OrderPage() {
           </div>
           <div className="mt-4 flex items-center justify-between"><span className="text-sm font-semibold">Estimasi total</span><span className="text-lg font-extrabold text-[#147396]">Rp {estimate.toLocaleString("id-ID")}</span></div>
           <p className="mt-2 text-xs leading-5 text-[#87928b]">Harga akhir dapat berubah sesuai spesifikasi dan biaya pengiriman.</p>
-          {(orderError || successMessage) && <p className={`mt-4 rounded-xl px-4 py-3 text-xs font-semibold ${orderError ? "bg-[#f5eded] text-[#7d0a30]" : "bg-[#edf7f3] text-[#27775f]"}`}>{orderError || successMessage}</p>}
           <button form="order-form" disabled={isSubmitting || !selectedProduct || !designFile} className="mt-5 w-full rounded-xl bg-[#7d0a30] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#650824] disabled:cursor-not-allowed disabled:opacity-60" type="submit">{isSubmitting ? "Mengirim pesanan..." : "Lanjutkan pesanan"}</button>
         </aside>
       </div>
+
+      {notification && (
+        <div
+          className="fixed inset-0 z-50 grid place-items-center bg-[#17201d]/45 px-5"
+          role="presentation"
+          onClick={() => setNotification(null)}
+        >
+          <div
+            className="relative w-full max-w-md rounded-2xl bg-white p-8 text-center shadow-2xl sm:p-10"
+            role="alertdialog"
+            aria-modal="true"
+            aria-labelledby="order-notification-title"
+            aria-describedby="order-notification-message"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <button
+              type="button"
+              onClick={() => setNotification(null)}
+              className="absolute right-4 top-4 grid size-9 place-items-center rounded-full text-2xl leading-none text-[#87928b] transition hover:bg-[#f3f4e9] hover:text-[#17201d]"
+              aria-label="Tutup notifikasi"
+            >
+              ×
+            </button>
+            <Image
+              src={notification.type === "success" ? "/success_pemesanan.png" : "/failed_pemesanan.png"}
+              alt={notification.type === "success" ? "Pesanan berhasil" : "Pesanan gagal"}
+              width={180}
+              height={161}
+              className="mx-auto h-52 w-auto object-contain sm:h-60"
+            />
+            <h2 id="order-notification-title" className="mt-5 text-xl font-extrabold text-[#17201d]">
+              {notification.type === "success" ? "Pesanan berhasil" : "Pesanan gagal"}
+            </h2>
+            <p id="order-notification-message" className="mt-2 text-sm leading-6 text-[#68736d]">
+              {notification.type === "success"
+                ? "Pesanan kamu berhasil dibuat dan sedang diproses oleh tim kami."
+                : notification.message}
+            </p>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

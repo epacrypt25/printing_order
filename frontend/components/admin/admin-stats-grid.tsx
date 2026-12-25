@@ -12,6 +12,18 @@ type AdminStats = {
 };
 
 type AdminStatsResponse = { data?: AdminStats; message?: string };
+type AdminListResponse<T> = { data?: T[] };
+type AdminOrderSummary = {
+  payment_status: string;
+  total_amount: number;
+};
+
+const emptyStats: AdminStats = {
+  orders: 0,
+  users: 0,
+  products: 0,
+  revenue: 0,
+};
 
 const statDefinitions = [
   {
@@ -65,18 +77,53 @@ const statDefinitions = [
 ];
 
 export default function AdminStatsGrid() {
-  const [stats, setStats] = useState<AdminStats | null>(null);
+  const [stats, setStats] = useState<AdminStats>(emptyStats);
 
   useEffect(() => {
     let active = true;
-    void apiClient
-      .get<AdminStatsResponse>("/admin/stats")
-      .then((response) => {
-        if (active) setStats(response.data.data ?? null);
-      })
-      .catch(() => {
-        if (active) setStats(null);
-      });
+
+    const loadFallbackStats = async () => {
+      const [orders, users, products] = await Promise.allSettled([
+        apiClient.get<AdminListResponse<AdminOrderSummary>>("/admin/orders"),
+        apiClient.get<AdminListResponse<unknown>>("/users"),
+        apiClient.get<AdminListResponse<unknown>>("/products"),
+      ]);
+
+      const orderItems = orders.status === "fulfilled" ? orders.value.data.data ?? [] : [];
+      return {
+        orders: orderItems.length,
+        users: users.status === "fulfilled" ? users.value.data.data?.length ?? 0 : 0,
+        products: products.status === "fulfilled" ? products.value.data.data?.length ?? 0 : 0,
+        revenue: orderItems
+          .filter((order) => order.payment_status === "paid")
+          .reduce((total, order) => total + Number(order.total_amount || 0), 0),
+      };
+    };
+
+    const loadStats = async () => {
+      try {
+        const response = await apiClient.get<AdminStatsResponse>("/admin/stats");
+        const data = response.data.data;
+        if (data) {
+          if (active) {
+            setStats({
+              orders: data.orders ?? 0,
+              users: data.users ?? 0,
+              products: data.products ?? 0,
+              revenue: data.revenue ?? 0,
+            });
+          }
+          return;
+        }
+      } catch {
+        // Gunakan endpoint data admin yang sudah tersedia sebagai fallback.
+      }
+
+      const fallbackStats = await loadFallbackStats();
+      if (active) setStats(fallbackStats);
+    };
+
+    void loadStats();
 
     return () => {
       active = false;
@@ -92,11 +139,10 @@ export default function AdminStatsGrid() {
   return (
     <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
       {statDefinitions.map((item) => {
-        const value = stats
-          ? item.key === "revenue"
+        const value =
+          item.key === "revenue"
             ? currencyFormatter.format(stats.revenue)
-            : new Intl.NumberFormat("id-ID").format(stats[item.key])
-          : "—";
+            : new Intl.NumberFormat("id-ID").format(stats[item.key]);
 
         return (
           <Link
