@@ -4,6 +4,7 @@ import (
 	"database/sql"
 	"net/http"
 
+	adminstats "printing-backend/internal/admin"
 	authservice "printing-backend/internal/auth"
 	"printing-backend/internal/balance"
 	"printing-backend/internal/orders"
@@ -85,6 +86,11 @@ func SetupRoutesOn(r *gin.Engine, db *sql.DB, cfg *config.Config) *gin.Engine {
 			protected := api.Group("", middleware.AuthMiddleware())
 			authservice.AuthProtectedRoutes(protected, authHandler)
 			users.RegisterProtectedRoutes(protected, userHandler)
+
+			adminStatsRepo := adminstats.NewRepository(db)
+			adminStatsService := adminstats.NewService(adminStatsRepo)
+			adminStatsHandler := adminstats.NewHandler(adminStatsService)
+			adminstats.RegisterRoutes(protected, adminStatsHandler)
 
 			profileRepo := profile_users.NewRepository(db)
 			profileService := profile_users.NewService(profileRepo)

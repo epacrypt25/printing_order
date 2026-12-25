@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="frontend/public/logobased.png" alt="PRIFYD Logo" width="120"/>
+  <img src="frontend/public/banner_github.png" alt="PRIFYD Logo" width="120"/>
 </p>
 
 <h1 align="center"></h1>

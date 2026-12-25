@@ -1,10 +1,23 @@
-import Link from "next/link";
+"use client";
 
-const stats = [
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { apiClient } from "@/lib/api";
+
+type AdminStats = {
+  orders: number;
+  users: number;
+  products: number;
+  revenue: number;
+};
+
+type AdminStatsResponse = { data?: AdminStats; message?: string };
+
+const statDefinitions = [
   {
     href: "/admin/orders",
     label: "Pesanan",
-    value: "1.024",
+    key: "orders" as const,
     icon: (
       <path
         strokeLinecap="round"
@@ -16,7 +29,7 @@ const stats = [
   {
     href: "/admin/users",
     label: "Pengguna",
-    value: "420",
+    key: "users" as const,
     icon: (
       <path
         strokeLinecap="round"
@@ -28,7 +41,7 @@ const stats = [
   {
     href: "/admin/products",
     label: "Produk",
-    value: "186",
+    key: "products" as const,
     icon: (
       <path
         strokeLinecap="round"
@@ -40,7 +53,7 @@ const stats = [
   {
     href: "/admin/revenue",
     label: "Pendapatan",
-    value: "Rp 48,5 jt",
+    key: "revenue" as const,
     icon: (
       <path
         strokeLinecap="round"
@@ -52,33 +65,65 @@ const stats = [
 ];
 
 export default function AdminStatsGrid() {
+  const [stats, setStats] = useState<AdminStats | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    void apiClient
+      .get<AdminStatsResponse>("/admin/stats")
+      .then((response) => {
+        if (active) setStats(response.data.data ?? null);
+      })
+      .catch(() => {
+        if (active) setStats(null);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const currencyFormatter = new Intl.NumberFormat("id-ID", {
+    style: "currency",
+    currency: "IDR",
+    maximumFractionDigits: 0,
+  });
+
   return (
     <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-      {stats.map((item) => (
-        <Link
-          key={item.href}
-          href={item.href}
-          className="flex items-center justify-between gap-4 rounded border border-[#d9ded2] bg-[#147396] px-5 py-8 transition hover:shadow-sm sm:px-6 sm:py-10"
-        >
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-white">
-              {item.label}
-            </p>
-            <h2 className="mt-1 text-xl font-bold text-white">{item.value}</h2>
-          </div>
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            fill="none"
-            viewBox="0 0 24 24"
-            strokeWidth={1.5}
-            stroke="currentColor"
-            className="size-6 shrink-0 text-white"
-            aria-hidden="true"
+      {statDefinitions.map((item) => {
+        const value = stats
+          ? item.key === "revenue"
+            ? currencyFormatter.format(stats.revenue)
+            : new Intl.NumberFormat("id-ID").format(stats[item.key])
+          : "—";
+
+        return (
+          <Link
+            key={item.href}
+            href={item.href}
+            className="flex items-center justify-between gap-4 rounded border border-[#d9ded2] bg-[#147396] px-5 py-8 transition hover:shadow-sm sm:px-6 sm:py-10"
           >
-            {item.icon}
-          </svg>
-        </Link>
-      ))}
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-white">
+                {item.label}
+              </p>
+              <h2 className="mt-1 text-xl font-bold text-white">{value}</h2>
+            </div>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              strokeWidth={1.5}
+              stroke="currentColor"
+              className="size-6 shrink-0 text-white"
+              aria-hidden="true"
+            >
+              {item.icon}
+            </svg>
+          </Link>
+        );
+      })}
     </div>
   );
 }
