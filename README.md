@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="frontend/public/banner_github.png" alt="PRIFYD Logo" width="120"/>
+  <img src="frontend/public/banner_github.png" alt="PrintOrder" width="100%"/>
 </p>
 
-<h1 align="center"></h1>
+<h1 align="center">PRIFYD</h1>
 <h3 align="center">Web Pemesanan Percetakan Secara Online</h3>
 
 <p align="center">
