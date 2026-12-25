@@ -1,0 +1,9 @@
+import Link from "next/link";
+
+import { ArrowUpRight } from "@/components/landing/icons";
+import type { PrintProduct } from "@/lib/printing-data";
+
+export function ProductCard({ product }: { product: PrintProduct }) {
+  const artStyles = { "paper-card": "bg-[#e6b679] before:absolute before:left-[70px] before:top-[58px] before:h-[170px] before:w-[230px] before:rotate-[-12deg] before:bg-[#453b51] after:absolute after:right-[34px] after:top-[30px] after:size-20 after:rounded-full after:bg-[#ebd487]", "paper-poster": "bg-[#8bb1ab] before:absolute before:left-[90px] before:top-[35px] before:h-[260px] before:w-[200px] before:rotate-[13deg] before:bg-[#e95f4d] after:absolute after:left-[55px] after:top-[55px] after:size-[70px] after:rounded-full after:bg-[#efcf75]", "paper-box": "bg-[#b4bd84] before:absolute before:left-[90px] before:top-[75px] before:h-[150px] before:w-[200px] before:rotate-[-16deg] before:rounded-lg before:bg-[#d56b4b] after:absolute after:right-[55px] after:top-[45px] after:size-[55px] after:rounded-full after:bg-[#f0cb70]" } as const;
+  return <article><div className={`relative h-[270px] overflow-hidden rounded ${artStyles[product.tone as keyof typeof artStyles]}`}><span className="absolute bottom-3 right-[18px] z-10 font-serif text-[42px] italic text-white/40">{product.symbol}</span></div><div className="flex items-start justify-between pt-[17px]"><div><h3 className="mb-1 text-[19px] font-bold tracking-[-.05em]">{product.name}</h3><p className="max-w-[220px] text-[11px] leading-[1.45] text-[#87928b]">{product.description}</p></div><strong className="whitespace-nowrap text-[11px] text-[#687e2b]">{product.price}</strong></div><Link className="mt-[17px] inline-flex items-center gap-1 text-[11px] font-bold text-[#829c35]" href="#pesan">Pesan sekarang <ArrowUpRight size={14} /></Link></article>;
+}

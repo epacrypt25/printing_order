@@ -5,12 +5,12 @@ import (
 	"fmt"
 	"time"
 
-	"news-backend/pkg/config"
+	"printing-backend/pkg/config"
 
 	_ "github.com/go-sql-driver/mysql"
 )
 
-func NewMySQL(cfg config.Config) (*sql.DB, error) {
+func InitDB(cfg config.Config) (*sql.DB, error) {
 	dsn := fmt.Sprintf(
 		"%s:%s@tcp(%s:%s)/%s?parseTime=true&loc=Local",
 		cfg.DBUser,
