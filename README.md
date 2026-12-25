@@ -21,9 +21,9 @@
 </div>
 
 <p align="center">
-  <video src="frontend/public/video.mp4" controls width="90%">
-    Browser kamu tidak mendukung pemutar video.
-  </video>
+  <a href="https://github.com/epacrypt25/printing_order/blob/main/frontend/public/video.mp4">
+    ▶️ <strong>Tonton Video Demo Order Print</strong>
+  </a>
 </p>
 
 ---
