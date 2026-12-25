@@ -18,13 +18,11 @@
   <img src="https://img.shields.io/badge/Go-1.25.5-00ADD8?style=for-the-badge&logo=go&logoColor=white" alt="Go"/>
   <img src="https://img.shields.io/badge/MySQL-8.0.46-4479A1?style=for-the-badge&logo=mysql&logoColor=white" alt="MySQL"/>
 
-</div>
+## </div>
 
 <p align="center">
   <img src="frontend/public/order-print-demo-60-detik-hd.gif" alt="Demo Order Print" width="90%"/>
 </p>
-
----
 
 ## Tentang Order Print
 
@@ -83,16 +81,16 @@ Metode pembayaran mengikuti pengaturan aplikasi, seperti QRIS atau DANA. Setelah
 
 ## Status Pesanan
 
-| Status | Keterangan |
-| --- | --- |
-| `pending` | Pesanan menunggu diproses |
-| `paid` | Pembayaran telah diterima |
-| `confirmed` | Pesanan dikonfirmasi admin |
-| `processing` | Pesanan sedang diproses |
-| `printing` | Pesanan sedang dicetak |
-| `shipping` | Pesanan sedang dikirim |
-| `completed` | Pesanan telah selesai |
-| `cancelled` | Pesanan dibatalkan |
+| Status       | Keterangan                 |
+| ------------ | -------------------------- |
+| `pending`    | Pesanan menunggu diproses  |
+| `paid`       | Pembayaran telah diterima  |
+| `confirmed`  | Pesanan dikonfirmasi admin |
+| `processing` | Pesanan sedang diproses    |
+| `printing`   | Pesanan sedang dicetak     |
+| `shipping`   | Pesanan sedang dikirim     |
+| `completed`  | Pesanan telah selesai      |
+| `cancelled`  | Pesanan dibatalkan         |
 
 ## Fitur Admin
 
@@ -108,14 +106,14 @@ Metode pembayaran mengikuti pengaturan aplikasi, seperti QRIS atau DANA. Setelah
 
 ## Teknologi
 
-| Bagian | Teknologi |
-| --- | --- |
-| Frontend | Next.js, React, TypeScript, Tailwind CSS |
-| Backend | Go, Gin |
-| Database | MySQL |
-| Autentikasi | JWT dengan HttpOnly cookie |
-| HTTP client | Axios |
-| Keamanan password | bcrypt |
+| Bagian            | Teknologi                                |
+| ----------------- | ---------------------------------------- |
+| Frontend          | Next.js, React, TypeScript, Tailwind CSS |
+| Backend           | Go, Gin                                  |
+| Database          | MySQL                                    |
+| Autentikasi       | JWT dengan HttpOnly cookie               |
+| HTTP client       | Axios                                    |
+| Keamanan password | bcrypt                                   |
 
 ## Struktur Proyek
 
@@ -208,19 +206,19 @@ go run ./cmd/app  # menjalankan API server
 
 Semua endpoint API menggunakan prefix `/api/v1`.
 
-| Fitur | Endpoint | Akses |
-| --- | --- | --- |
-| Registrasi | `POST /users/register` | Publik |
-| Login | `POST /auth/login` | Publik |
-| Logout | `POST /auth/logout` | Pengguna login |
-| Profil login | `GET /auth/me` | Pengguna login |
-| Daftar produk | `GET /products` | Pengguna login |
-| Buat pesanan | `POST /orders` | Pengguna |
-| Riwayat pesanan | `GET /orders` | Pengguna |
-| Daftar pesanan admin | `GET /admin/orders` | Admin |
-| Statistik admin | `GET /admin/stats` | Admin |
-| Daftar pengguna | `GET /users` | Admin |
-| Daftar top up admin | `GET /admin/balance/topups` | Admin |
+| Fitur                | Endpoint                    | Akses          |
+| -------------------- | --------------------------- | -------------- |
+| Registrasi           | `POST /users/register`      | Publik         |
+| Login                | `POST /auth/login`          | Publik         |
+| Logout               | `POST /auth/logout`         | Pengguna login |
+| Profil login         | `GET /auth/me`              | Pengguna login |
+| Daftar produk        | `GET /products`             | Pengguna login |
+| Buat pesanan         | `POST /orders`              | Pengguna       |
+| Riwayat pesanan      | `GET /orders`               | Pengguna       |
+| Daftar pesanan admin | `GET /admin/orders`         | Admin          |
+| Statistik admin      | `GET /admin/stats`          | Admin          |
+| Daftar pengguna      | `GET /users`                | Admin          |
+| Daftar top up admin  | `GET /admin/balance/topups` | Admin          |
 
 Autentikasi menggunakan cookie HttpOnly `access_token` dan `refresh_token`. Browser mengirim cookie secara otomatis selama request dilakukan pada host yang sama.
 
