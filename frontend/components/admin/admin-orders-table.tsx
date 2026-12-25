@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useOrders } from "@/contexts/order-context";
 import type { Order } from "@/types/order";
+import { LoadingDots } from "@/components/ui/loading-dots";
 
 const statusOptions = [
   { value: "pending", label: "Menunggu" },
@@ -91,7 +92,7 @@ export function AdminOrdersTable({ limit }: { limit?: number }) {
       </div>
 
       {isLoading ? (
-        <div className="px-5 py-12 text-center text-sm text-[#68736d]">Memuat pesanan...</div>
+        <div className="px-5 py-12 text-center text-[#147396]"><LoadingDots label="Memuat pesanan" /></div>
       ) : error && adminOrders.length === 0 ? (
         <div className="rounded-xl bg-[#f5eded] px-5 py-4 text-sm text-[#7d0a30]">{error}</div>
       ) : (

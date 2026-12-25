@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import Logo from "@/public/logo.png";
 import { useAuth } from "@/contexts/auth-context";
 import { dashboardPathFor, isAdminUser } from "@/lib/auth";
+import { LoadingDots } from "@/components/ui/loading-dots";
 import { apiClient } from "@/lib/api";
 import {
   Close,
@@ -124,8 +125,8 @@ export function DashboardShell({
 
   if (isLoading || !user || isAdminUser(user) !== admin) {
     return (
-      <main className="grid min-h-screen place-items-center bg-[#f3f4e9] px-5 text-sm font-medium text-[#68736d]">
-        Memeriksa sesi akun...
+      <main className="grid min-h-screen place-items-center bg-[#f3f4e9] px-5 text-[#147396]">
+        <LoadingDots label="Memeriksa sesi akun" />
       </main>
     );
   }

@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { UserCircle } from "@/components/landing/icons";
 import { useAuth } from "@/contexts/auth-context";
 import { apiClient } from "@/lib/api";
+import { LoadingDots } from "@/components/ui/loading-dots";
 
 type ProfileData = {
   gender: string;
@@ -87,8 +88,8 @@ export function ProfileEditor({
 
   if (isLoading || !user) {
     return (
-      <div className="grid min-h-64 place-items-center text-sm font-medium text-[#68736d]">
-        Memuat profil...
+      <div className="grid min-h-64 place-items-center text-[#147396]">
+        <LoadingDots label="Memuat profil" />
       </div>
     );
   }

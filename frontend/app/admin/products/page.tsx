@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useProducts } from "@/contexts/product-context";
 import type { Product } from "@/types/product";
+import { LoadingDots } from "@/components/ui/loading-dots";
 
 type ProductForm = { name_product: string; price: string };
 const emptyForm: ProductForm = { name_product: "", price: "" };
@@ -158,7 +159,7 @@ export default function AdminProductsPage() {
 
       <div className="mt-6 overflow-hidden rounded-2xl border border-[#e5e9e2] bg-white shadow-sm">
         {isLoading ? (
-          <div className="px-6 py-12 text-center text-sm text-[#68736d]">Memuat produk...</div>
+          <div className="px-6 py-12 text-center text-[#147396]"><LoadingDots label="Memuat produk" /></div>
         ) : error && products.length === 0 ? (
           <div className="px-6 py-12 text-center text-sm font-medium text-[#7d0a30]">{error}</div>
         ) : (

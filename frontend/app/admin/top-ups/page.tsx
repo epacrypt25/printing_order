@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useBalance } from "@/contexts/balance-context";
+import { LoadingDots } from "@/components/ui/loading-dots";
 
 function statusClass(status: string) {
   if (status === "paid") return "bg-[#edf7f3] text-[#27775f]";

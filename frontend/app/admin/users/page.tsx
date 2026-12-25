@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { apiClient } from "@/lib/api";
+import { LoadingDots } from "@/components/ui/loading-dots";
 
 type AdminUser = {
   id: string;
@@ -67,8 +68,8 @@ export default function AdminUsersPage() {
 
       <div className="mt-8 overflow-hidden rounded-2xl border border-[#e5e9e2] bg-white shadow-sm">
         {loading ? (
-          <div className="px-6 py-12 text-center text-sm text-[#68736d]">
-            Memuat pengguna...
+          <div className="px-6 py-12 text-center text-[#147396]">
+            <LoadingDots label="Memuat pengguna" />
           </div>
         ) : error ? (
           <div className="px-6 py-12 text-center text-sm font-medium text-[#7d0a30]">

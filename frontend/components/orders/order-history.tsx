@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import Link from "next/link";
 import { useOrders } from "@/contexts/order-context";
+import { LoadingDots } from "@/components/ui/loading-dots";
 
 function statusStyle(status: string) {
   switch (status) {
@@ -46,8 +47,8 @@ export function OrderHistory() {
         Pesanan Anda
       </h2>
       {isLoading ? (
-        <div className="mt-5 rounded-2xl border border-dashed border-[#d9ded2] px-5 py-12 text-center text-sm text-[#68736d]">
-          Memuat pesanan...
+        <div className="mt-5 rounded-2xl border border-dashed border-[#d9ded2] px-5 py-12 text-center text-[#147396]">
+          <LoadingDots label="Memuat pesanan" />
         </div>
       ) : error ? (
         <div className="mt-5 rounded-2xl border border-[#f0d8df] bg-[#f5eded] px-5 py-4 text-sm text-[#7d0a30]">

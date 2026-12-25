@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useOrders } from "@/contexts/order-context";
 import type { Order } from "@/types/order";
+import { LoadingDots } from "@/components/ui/loading-dots";
 
 type Period = "monthly" | "yearly";
 

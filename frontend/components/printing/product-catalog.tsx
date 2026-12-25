@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect } from "react";
 import { useProducts } from "@/contexts/product-context";
+import { LoadingDots } from "@/components/ui/loading-dots";
 
 type ProductCatalogProps = {
   selectedID?: string;
@@ -31,8 +32,8 @@ export function ProductCatalog({
       </div>
 
       {isLoading ? (
-        <div className="rounded-xl border border-dashed border-[#d9ded2] px-4 py-8 text-center text-sm text-[#68736d]">
-          Memuat produk...
+        <div className="rounded-xl border border-dashed border-[#d9ded2] px-4 py-8 text-center text-[#147396]">
+          <LoadingDots label="Memuat produk" />
         </div>
       ) : error ? (
         <div className="rounded-xl border border-[#f0d8df] bg-[#f5eded] px-4 py-4 text-sm text-[#7d0a30]">

@@ -5,6 +5,7 @@ import { useParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { useOrders } from "@/contexts/order-context";
 import type { Order } from "@/types/order";
+import { LoadingDots } from "@/components/ui/loading-dots";
 
 function statusLabel(status: string) {
   return ({ pending: "Menunggu konfirmasi", paid: "Sudah dibayar", confirmed: "Dikonfirmasi", processing: "Sedang diproses", printing: "Sedang dicetak", shipping: "Sedang dikirim", completed: "Selesai", cancelled: "Dibatalkan" }[status] ?? status);
@@ -47,7 +48,7 @@ export default function OrderDetailPage() {
     return { previous: index >= 0 ? orders[index + 1] : undefined, next: index > 0 ? orders[index - 1] : undefined };
   }, [orderID, orders]);
 
-  if (loading) return <div className="grid min-h-64 place-items-center text-sm text-[#68736d]">Memuat detail pesanan...</div>;
+  if (loading) return <div className="grid min-h-64 place-items-center text-[#147396]"><LoadingDots label="Memuat detail pesanan" /></div>;
 
   if (!order) {
     return <section className="mx-auto max-w-4xl"><div className="rounded-2xl border border-[#f0d8df] bg-[#f5eded] px-6 py-10 text-center text-sm text-[#7d0a30]">{error || "Pesanan tidak ditemukan."}</div><Link className="mt-5 inline-flex text-sm font-semibold text-[#147396] hover:underline" href="/dashboard">← Kembali ke dashboard</Link></section>;
